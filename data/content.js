@@ -207,6 +207,19 @@ export const projects = [
     status: 'development',
     type: 'web',
     year: '2026',
+  },
+  {
+    id: 8,
+    title: '¿Vale la pena hoy?',
+    description:
+     'Una aplicación web que ayuda a decidir si conviene comprar un smartphone, comparando precios, soporte y alternativas con datos de MobileAPI.',
+    image: 'assets/images/projects/ValeLaPena.JPG',
+    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Node.js', 'MobileAPI.dev'],
+    github: 'https://github.com/K1lluaZk/ValeLaPena',
+    demo: 'https://valelapena-irwbgjec7-k1lluazks-projects.vercel.app/',
+    status: 'development',
+    type: 'web',
+    year: '2026',
   }
 ];
 
