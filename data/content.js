@@ -52,6 +52,7 @@ export const technologies = [
       { name: 'Tailwind CSS', icon: 'tailwindcss' },
       { name: 'EJS', icon: 'ejs' },
       { name: 'Bootstrap', icon: 'bootstrap' },
+      { name: 'Vite', icon: 'vite' },
     ],
   },
   {
@@ -106,6 +107,7 @@ export const technologies = [
       { name: 'Power automate', icon: 'powerautomate' },
       { name: 'Power apps', icon: 'powerapps' },
       { name: 'n8n', icon: 'nano' },
+      { name: 'Figma', icon: 'figma' },
     ],
   },
 ]
