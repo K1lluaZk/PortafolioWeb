@@ -205,7 +205,7 @@ export const projects = [
     image: 'assets/images/projects/ValeLaPena.JPG',
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Node.js', 'MobileAPI.dev'],
     github: 'https://github.com/K1lluaZk/ValeLaPena',
-    demo: 'https://valelapena-irwbgjec7-k1lluazks-projects.vercel.app/',
+    demo: 'https://valelapena-tawny.vercel.app/',
     status: 'development',
     type: 'web',
     year: '2026',
