@@ -171,21 +171,8 @@ export const projects = [
     type: 'web',
     year: '2026',
   },
-    {
-    id: 5,
-    title: 'TicTacToe',
-    description:
-      'Un juego clásico 3x3 moderno e interactivo, creado con JavaScript puro e integración con Firebase.',
-    image: 'assets/images/projects/tictactoe.jpg',
-    technologies: ['HTML5', 'CSS', 'JavaScript', 'Firebase'],
-    github: 'https://github.com/K1lluaZk/TicTacToeGame/tree/TicTacToeWebApp',
-    demo: 'https://htictactoe.vercel.app/',
-    status: 'live',
-    type: 'web',
-    year: '2025',
-  },
   {
-    id: 6,
+    id: 5,
     title: 'FateChat',
     description:
       'Una aplicación de mensajería instantánea moderna y segura, construida con tecnologías web contemporáneas.',
@@ -198,7 +185,7 @@ export const projects = [
     year: '2026',
   },
   {
-    id: 7,
+    id: 6,
     title: 'HumanizadorIA',
     description:
       'Una aplicación web que utiliza inteligencia artificial para humanizar textos, mejorando la legibilidad y el estilo de escritura.',
@@ -211,7 +198,7 @@ export const projects = [
     year: '2026',
   },
   {
-    id: 8,
+    id: 7,
     title: '¿Vale la pena hoy?',
     description:
      'Una aplicación web que ayuda a decidir si conviene comprar un smartphone, comparando precios, soporte y alternativas con datos de MobileAPI.',
@@ -222,7 +209,20 @@ export const projects = [
     status: 'development',
     type: 'web',
     year: '2026',
-  }
+  },
+  {
+    id: 8,
+    title: 'Tasky',
+    description:
+    'Una aplicación moderna e intuitiva diseñada para ayudarte a organizar tus tareas, categorías y eventos personales de forma sencilla y eficiente, con almacenamiento local y funcionamiento offline.',
+    image: 'assets/images/projects/Tasky.jpeg',
+    technologies: ['Desarrollo Móvil', 'Flutter', 'Dart', 'Drift', 'SQLite', 'Riverpod', 'GoRouter', 'Material 3', 'Figma'],
+    github: 'https://github.com/K1lluaZk/Tasky',
+    demo: 'https://github.com/K1lluaZk/Tasky/releases',
+    status: 'development',
+    type: 'mobile',
+    year: '2026',
+  },
 ];
 
 export const experience = [
