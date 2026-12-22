@@ -47,7 +47,7 @@
 
 <body>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <a href="#main" class="skip-link">Saltar al contenido</a>
+  <a href="#main" class="skip-link" data-i18n="a11y.skipToContent">Saltar al contenido</a>
 
   <div id="starfield" aria-hidden="true">
     <div class="stars-css"></div>
@@ -58,50 +58,60 @@
   </div>
 
   <header id="header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-[400ms] border-b border-transparent">
-    <nav id="nav" class="section-container flex items-center justify-between h-16" aria-label="Navegación principal">
-      <a href="#hero" class="font-manrope text-sm font-semibold text-white tracking-tight" aria-label="Inicio">
+    <nav id="nav" class="section-container flex items-center justify-between h-16" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.main">
+      <a href="#hero" class="font-manrope text-sm font-semibold text-white tracking-tight" aria-label="Inicio" data-i18n-attr="aria-label:nav.home">
         MS<span class="text-gray-500">.</span>
       </a>
 
       <!-- Menu Navegation Dekstop -->
       <ul class="hidden md:flex items-center gap-8 mx-auto" role="list">
-        <li><a href="#about" class="nav-link">Sobre mí</a></li>
-        <li><a href="#technologies" class="nav-link">Tecnologías</a></li>
-        <li><a href="#projects" class="nav-link">Proyectos</a></li>
-        <li><a href="#experience" class="nav-link">Experiencia</a></li>
-        <li><a href="#contact" class="nav-link">Contacto</a></li>
+        <li><a href="#about" class="nav-link" data-i18n="nav.about">Sobre mí</a></li>
+        <li><a href="#technologies" class="nav-link" data-i18n="nav.technologies">Tecnologías</a></li>
+        <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Proyectos</a></li>
+        <li><a href="#experience" class="nav-link" data-i18n="nav.experience">Experiencia</a></li>
+        <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contacto</a></li>
       </ul>
 
-      <button
-        id="menu-toggle"
-        class="md:hidden p-2 text-gray-400 hover:text-white transition-colors duration-300"
-        aria-label="Abrir menú"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-      >
-        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5" />
-        </svg>
-      </button>
+      <div class="flex items-center gap-2">
+        <!-- Language switcher -->
+        <div class="lang-toggle" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.group">
+          <button type="button" class="lang-option" data-lang-option="es" lang="es" aria-label="Español" aria-pressed="true">ES</button>
+          <span class="lang-divider" aria-hidden="true">|</span>
+          <button type="button" class="lang-option" data-lang-option="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+
+        <button
+          id="menu-toggle"
+          class="md:hidden p-2 text-gray-400 hover:text-white transition-colors duration-300"
+          aria-label="Abrir menú"
+          data-i18n-attr="aria-label:nav.openMenu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5" />
+          </svg>
+        </button>
+      </div>
     </nav>
   </header>
 
-  <div id="mobile-menu" class="mobile-menu md:hidden" aria-hidden="true" role="dialog" aria-label="Menú de navegación">
+  <div id="mobile-menu" class="mobile-menu md:hidden" aria-hidden="true" role="dialog" aria-label="Menú de navegación" data-i18n-attr="aria-label:nav.mobileMenu">
     <div class="flex items-center justify-between p-6 border-b border-white/5">
       <span class="font-manrope text-sm font-semibold text-white">MS.</span>
-      <button id="mobile-close" class="p-2 text-gray-400 hover:text-white transition-colors duration-300" aria-label="Cerrar menú">
+      <button id="mobile-close" class="p-2 text-gray-400 hover:text-white transition-colors duration-300" aria-label="Cerrar menú" data-i18n-attr="aria-label:nav.closeMenu">
         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
     </div>
-    <nav class="flex flex-col p-6 gap-6" aria-label="Navegación móvil">
-      <a href="#hero" class="text-lg text-gray-300 hover:text-white transition-colors duration-300">Inicio</a>
-      <a href="#about" class="text-lg text-gray-300 hover:text-white transition-colors duration-300">Sobre mí</a>
-      <a href="#technologies" class="text-lg text-gray-300 hover:text-white transition-colors duration-300">Tecnologías</a>
-      <a href="#projects" class="text-lg text-gray-300 hover:text-white transition-colors duration-300">Proyectos</a>
-      <a href="#experience" class="text-lg text-gray-300 hover:text-white transition-colors duration-300">Experiencia</a>
-      <a href="#contact" class="text-lg text-gray-300 hover:text-white transition-colors duration-300">Contacto</a>
+    <nav class="flex flex-col p-6 gap-6" aria-label="Navegación móvil" data-i18n-attr="aria-label:nav.mobile">
+      <a href="#hero" class="text-lg text-gray-300 hover:text-white transition-colors duration-300" data-i18n="nav.home">Inicio</a>
+      <a href="#about" class="text-lg text-gray-300 hover:text-white transition-colors duration-300" data-i18n="nav.about">Sobre mí</a>
+      <a href="#technologies" class="text-lg text-gray-300 hover:text-white transition-colors duration-300" data-i18n="nav.technologies">Tecnologías</a>
+      <a href="#projects" class="text-lg text-gray-300 hover:text-white transition-colors duration-300" data-i18n="nav.projects">Proyectos</a>
+      <a href="#experience" class="text-lg text-gray-300 hover:text-white transition-colors duration-300" data-i18n="nav.experience">Experiencia</a>
+      <a href="#contact" class="text-lg text-gray-300 hover:text-white transition-colors duration-300" data-i18n="nav.contact">Contacto</a>
     </nav>
   </div>
 
@@ -110,25 +120,25 @@
     <!-- Hero -->
     <section id="hero" class="min-h-screen flex flex-col items-center justify-center section-container relative" aria-labelledby="hero-title">
       <div class="text-center max-w-2xl mx-auto">
-        <p class="hero-item text-sm text-gray-500 mb-4">Hola, soy</p>
+        <p class="hero-item text-sm text-gray-500 mb-4" data-i18n="hero.greeting">Hola, soy</p>
         <h1 id="hero-title" class="hero-item font-manrope text-5xl md:text-7xl font-bold tracking-tight text-white mb-4">
           Mario Suero
         </h1>
-        <p class="hero-item text-xl md:text-2xl text-gray-400 font-manrope mb-6">
+        <p class="hero-item text-xl md:text-2xl text-gray-400 font-manrope mb-6" data-i18n="hero.role">
           Desarrollador de Software, Automatización Y QA
         </p>
-        <p class="hero-item text-gray-400 leading-relaxed max-w-xl mx-auto mb-10">
+        <p class="hero-item text-gray-400 leading-relaxed max-w-xl mx-auto mb-10" data-i18n="hero.tagline">
           Construyo soluciones digitales eficientes, escalables y con atención al detalle en cada línea de código.
         </p>
         <div class="hero-item flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="assets/cv/CVMarioSuero.pdf" class="btn-primary" download aria-label="Descargar curriculum vitae">
+          <a href="assets/cv/CVMarioSuero.pdf" class="btn-primary" download aria-label="Descargar curriculum vitae" data-i18n-attr="aria-label:hero.downloadCvAria">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
             </svg>
-            Descargar CV
+            <span data-i18n="hero.downloadCv">Descargar CV</span>
           </a>
-          <a href="#projects" class="btn-secondary" aria-label="Ver proyectos">
-            Ver proyectos
+          <a href="#projects" class="btn-secondary" aria-label="Ver proyectos" data-i18n-attr="aria-label:hero.viewProjects">
+            <span data-i18n="hero.viewProjects">Ver proyectos</span>
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
             </svg>
@@ -136,7 +146,7 @@
         </div>
       </div>
 
-      <a href="#about" class="scroll-indicator absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-500 hover:text-gray-400 transition-colors duration-300" aria-label="Desplazarse hacia abajo">
+      <a href="#about" class="scroll-indicator absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-500 hover:text-gray-400 transition-colors duration-300" aria-label="Desplazarse hacia abajo" data-i18n-attr="aria-label:hero.scrollDown">
         <span class="text-xs uppercase tracking-widest">Scroll</span>
         <svg class="w-5 h-5 animate-scroll-hint" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
@@ -147,19 +157,19 @@
     <section id="about" class="section-padding" aria-labelledby="about-title">
       <div class="section-container">
         <div class="mb-16 reveal">
-          <p class="section-subtitle mb-3">Conóceme</p>
-          <h2 id="about-title" class="section-title">Sobre mí</h2>
+          <p class="section-subtitle mb-3" data-i18n="about.subtitle">Conóceme</p>
+          <h2 id="about-title" class="section-title" data-i18n="about.title">Sobre mí</h2>
         </div>
 
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <div class="reveal" data-delay="100">
-            <p class="text-gray-400 leading-relaxed text-base">
+            <p class="text-gray-400 leading-relaxed text-base" data-i18n="about.paragraph1">
               Soy desarrollador de software apasionado por crear soluciones que combinan funcionalidad y diseño. Me enfoco en escribir código limpio, mantenible y en aprender continuamente para entregar productos de calidad.
             </p>
-            <p class="text-gray-400 leading-relaxed text-base mt-4">
+            <p class="text-gray-400 leading-relaxed text-base mt-4" data-i18n="about.paragraph2">
               Cada proyecto es una oportunidad para mejorar, explorar nuevas tecnologías y construir experiencias que realmente importen.
             </p>
-            <p class="text-gray-400 leading-relaxed text-base mt-4"> 
+            <p class="text-gray-400 leading-relaxed text-base mt-4" data-i18n="about.paragraph3">
               La destruccion tambien es una forma de crear, y la creacion es una forma de destruir.
             </p>
 
@@ -173,9 +183,9 @@
     <section id="technologies" class="section-padding" aria-labelledby="tech-title">
       <div class="section-container">
         <div class="mb-16 reveal">
-          <p class="section-subtitle mb-3">Stack</p>
-          <h2 id="tech-title" class="section-title">Tecnologías</h2>
-          <p class="text-gray-400 mt-4 max-w-xl">
+          <p class="section-subtitle mb-3" data-i18n="tech.subtitle">Stack</p>
+          <h2 id="tech-title" class="section-title" data-i18n="tech.title">Tecnologías</h2>
+          <p class="text-gray-400 mt-4 max-w-xl" data-i18n="tech.description">
             Herramientas y tecnologías que utilizo para construir mis aplicaciones modernas.
           </p>
         </div>
@@ -187,9 +197,9 @@
     <section id="projects" class="section-padding" aria-labelledby="projects-title">
       <div class="section-container">
         <div class="mb-16 reveal">
-          <p class="section-subtitle mb-3">Trabajos</p>
-          <h2 id="projects-title" class="section-title">Proyectos</h2>
-          <p class="text-gray-400 mt-4 max-w-xl">
+          <p class="section-subtitle mb-3" data-i18n="projects.subtitle">Trabajos</p>
+          <h2 id="projects-title" class="section-title" data-i18n="projects.title">Proyectos</h2>
+          <p class="text-gray-400 mt-4 max-w-xl" data-i18n="projects.description">
             Una selección de proyectos que reflejan mi enfoque en calidad y diseño.
           </p>
         </div>
@@ -201,8 +211,8 @@
     <section id="experience" class="section-padding" aria-labelledby="exp-title">
       <div class="section-container">
         <div class="mb-16 reveal">
-          <p class="section-subtitle mb-3">Trayectoria</p>
-          <h2 id="exp-title" class="section-title">Experiencia</h2>
+          <p class="section-subtitle mb-3" data-i18n="experience.subtitle">Trayectoria</p>
+          <h2 id="exp-title" class="section-title" data-i18n="experience.title">Experiencia</h2>
         </div>
         <div id="experience-timeline" class="max-w-2xl"></div>
       </div>
@@ -212,8 +222,8 @@
     <section id="education" class="section-padding" aria-labelledby="edu-title">
       <div class="section-container">
         <div class="mb-16 reveal">
-          <p class="section-subtitle mb-3">Formación</p>
-          <h2 id="edu-title" class="section-title">Educación</h2>
+          <p class="section-subtitle mb-3" data-i18n="education.subtitle">Formación</p>
+          <h2 id="edu-title" class="section-title" data-i18n="education.title">Educación</h2>
         </div>
         <div id="education-timeline" class="max-w-2xl"></div>
       </div>
@@ -223,8 +233,8 @@
     <section id="certifications" class="section-padding" aria-labelledby="cert-title">
       <div class="section-container">
         <div class="mb-16 reveal">
-          <p class="section-subtitle mb-3">Credenciales</p>
-          <h2 id="cert-title" class="section-title">Certificaciones</h2>
+          <p class="section-subtitle mb-3" data-i18n="certifications.subtitle">Credenciales</p>
+          <h2 id="cert-title" class="section-title" data-i18n="certifications.title">Certificaciones</h2>
         </div>
         <div id="cert-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
@@ -234,9 +244,9 @@
     <section id="contact" class="section-padding" aria-labelledby="contact-title">
       <div class="section-container">
         <div class="mb-16 reveal">
-          <p class="section-subtitle mb-3">Hablemos</p>
-          <h2 id="contact-title" class="section-title">Contacto</h2>
-          <p class="text-gray-400 mt-4 max-w-xl">
+          <p class="section-subtitle mb-3" data-i18n="contact.subtitle">Hablemos</p>
+          <h2 id="contact-title" class="section-title" data-i18n="contact.title">Contacto</h2>
+          <p class="text-gray-400 mt-4 max-w-xl" data-i18n="contact.description">
             ¿Tienes un proyecto en mente? Escríbeme y conversemos.
           </p>
         </div>
@@ -244,33 +254,33 @@
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
           <form id="contact-form" class="reveal space-y-5" novalidate>
             <div>
-              <label for="name" class="form-label">Nombre</label>
+              <label for="name" class="form-label" data-i18n="contact.form.name">Nombre</label>
               <input type="text" id="name" name="name" class="form-input" required autocomplete="name" />
               <span id="name-error" class="text-xs text-gray-500 mt-1 block" role="alert"></span>
             </div>
             <div>
-              <label for="email" class="form-label">Email</label>
+              <label for="email" class="form-label" data-i18n="contact.form.email">Email</label>
               <input type="email" id="email" name="email" class="form-input" required autocomplete="email" />
               <span id="email-error" class="text-xs text-gray-500 mt-1 block" role="alert"></span>
             </div>
             <div>
-              <label for="subject" class="form-label">Asunto</label>
+              <label for="subject" class="form-label" data-i18n="contact.form.subject">Asunto</label>
               <input type="text" id="subject" name="subject" class="form-input" required />
               <span id="subject-error" class="text-xs text-gray-500 mt-1 block" role="alert"></span>
             </div>
             <div>
-              <label for="message" class="form-label">Mensaje</label>
+              <label for="message" class="form-label" data-i18n="contact.form.message">Mensaje</label>
               <textarea id="message" name="message" rows="5" class="form-input resize-none" required></textarea>
               <span id="message-error" class="text-xs text-gray-500 mt-1 block" role="alert"></span>
             </div>
-            <button type="submit" class="btn-primary w-full sm:w-auto">Enviar mensaje</button>
+            <button type="submit" class="btn-primary w-full sm:w-auto" data-i18n="contact.form.submit">Enviar mensaje</button>
             <p id="form-feedback" class="text-sm" aria-live="polite"></p>
           </form>
 
           <!-- Info -->
           <div class="reveal space-y-8" data-delay="150">
             <div>
-              <h3 class="font-manrope text-sm font-medium text-white mb-4">Conectar</h3>
+              <h3 class="font-manrope text-sm font-medium text-white mb-4" data-i18n="contact.connect">Conectar</h3>
               <ul class="space-y-4" role="list">
                 <li>
                   <a href="https://github.com/K1lluaZk" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-gray-400 hover:text-white transition-colors duration-300 group">
@@ -304,7 +314,7 @@
             <div class="card-surface p-5">
               <div class="flex items-center gap-3">
                 <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse" aria-hidden="true"></span>
-                <p class="text-sm text-gray-400">Disponible para nuevos proyectos</p>
+                <p class="text-sm text-gray-400" data-i18n="contact.available">Disponible para nuevos proyectos</p>
               </div>
             </div>
           </div>
@@ -317,15 +327,27 @@
   <footer class="relative z-10 border-t border-white/5 py-8">
     <div class="section-container flex flex-col sm:flex-row items-center justify-between gap-4">
       <p class="text-sm text-gray-500">
-        &copy; <span id="footer-year"></span> Mario Suero. Todos los derechos reservados.
+        &copy; <span id="footer-year"></span> Mario Suero. <span data-i18n="footer.rights">Todos los derechos reservados.</span>
       </p>
       <div class="flex items-center gap-6">
-        <a href="#hero" class="text-sm text-gray-500 hover:text-white transition-colors duration-300">Volver arriba</a>
+        <a href="#hero" class="text-sm text-gray-500 hover:text-white transition-colors duration-300" data-i18n="footer.backToTop">Volver arriba</a>
         <a href="https://github.com/K1lluaZk" target="_blank" rel="noopener noreferrer" class="text-sm text-gray-500 hover:text-white transition-colors duration-300" aria-label="GitHub">GitHub</a>
         <a href="https://www.linkedin.com/in/mario-de-jesus-suero-de-leon-4431602a8" target="_blank" rel="noopener noreferrer" class="text-sm text-gray-500 hover:text-white transition-colors duration-300" aria-label="LinkedIn">LinkedIn</a>
+        <button type="button" id="cookie-settings" class="text-sm text-gray-500 hover:text-white transition-colors duration-300" hidden data-i18n="footer.cookieSettings">Cookies</button>
       </div>
     </div>
   </footer>
+
+  <!-- Cookie consent (shown only when analytics is configured and no choice was made) -->
+  <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Aviso de cookies" data-i18n-attr="aria-label:cookies.label" hidden>
+    <p class="text-sm text-gray-400 leading-relaxed" data-i18n="cookies.text">
+      Uso cookies de Google Analytics para saber cuántas personas visitan el portafolio y mejorarlo. ¿Me das permiso?
+    </p>
+    <div class="flex items-center gap-3 shrink-0">
+      <button type="button" class="btn-secondary !px-4 !py-2" data-consent="rejected" data-i18n="cookies.reject">Rechazar</button>
+      <button type="button" class="btn-primary !px-4 !py-2" data-consent="accepted" data-i18n="cookies.accept">Aceptar</button>
+    </div>
+  </div>
 
   <script type="module" src="js/main.js"></script>
 </body>
