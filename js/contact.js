@@ -1,3 +1,5 @@
+import { t } from './i18n.js';
+
 let emailjsLoaded = false;
 
 async function loadEmailJS() {
@@ -26,12 +28,12 @@ function getConfig() {
 function validateForm(data) {
   const errors = {};
 
-  if (!data.name.trim()) errors.name = 'El nombre es requerido';
-  if (!data.email.trim()) errors.email = 'El email es requerido';
+  if (!data.name.trim()) errors.name = t('contact.errors.nameRequired');
+  if (!data.email.trim()) errors.email = t('contact.errors.emailRequired');
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))
-    errors.email = 'Email inválido';
-  if (!data.subject.trim()) errors.subject = 'El asunto es requerido';
-  if (!data.message.trim()) errors.message = 'El mensaje es requerido';
+    errors.email = t('contact.errors.emailInvalid');
+  if (!data.subject.trim()) errors.subject = t('contact.errors.subjectRequired');
+  if (!data.message.trim()) errors.message = t('contact.errors.messageRequired');
 
   return errors;
 }
@@ -73,9 +75,8 @@ export function initContact() {
     }
 
     const submitBtn = form.querySelector('[type="submit"]');
-    const originalText = submitBtn.textContent;
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Enviando...';
+    submitBtn.textContent = t('contact.form.sending');
 
     const config = await getConfig();
 
@@ -84,12 +85,11 @@ export function initContact() {
       config.serviceId === 'YOUR_SERVICE_ID' ||
       config.publicKey === 'YOUR_PUBLIC_KEY'
     ) {
-      feedback.textContent =
-        'Formulario configurado. Añade tus credenciales en el archivo .env';
+      feedback.textContent = t('contact.feedback.notConfigured');
       feedback.className = 'mt-4 text-sm text-gray-400';
       feedback.setAttribute('role', 'status');
       submitBtn.disabled = false;
-      submitBtn.textContent = originalText;
+      submitBtn.textContent = t('contact.form.submit');
       return;
     }
 
@@ -104,18 +104,17 @@ export function initContact() {
         message: data.message,
       });
 
-      feedback.textContent = 'Mensaje enviado correctamente. ¡Gracias!';
+      feedback.textContent = t('contact.feedback.success');
       feedback.className = 'mt-4 text-sm text-white';
       feedback.setAttribute('role', 'status');
       form.reset();
     } catch {
-      feedback.textContent =
-        'Error al enviar. Intenta de nuevo o escríbeme directamente por email.';
+      feedback.textContent = t('contact.feedback.error');
       feedback.className = 'mt-4 text-sm text-gray-400';
       feedback.setAttribute('role', 'alert');
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = originalText;
+      submitBtn.textContent = t('contact.form.submit');
     }
   });
 }

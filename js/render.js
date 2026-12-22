@@ -9,6 +9,10 @@ import {
   statusLabels,
   projectTypes,
 } from '../data/content.js';
+import { getLanguage, localize, t } from './i18n.js';
+
+// Shortcut to resolve a possibly localized value in the current language.
+const tr = (value) => localize(value, getLanguage());
 
 function getTechIconUrl(icon) {
   return `https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/${icon}.svg`;
@@ -22,7 +26,7 @@ function createTechSection() {
     .map(
       (cat) => `
     <div class="card-surface p-6 reveal" data-delay="0">
-      <h3 class="font-manrope text-lg font-medium text-white mb-5">${cat.category}</h3>
+      <h3 class="font-manrope text-lg font-medium text-white mb-5">${tr(cat.category)}</h3>
       <div class="flex flex-wrap gap-4">
         ${cat.items
           .map(
@@ -49,7 +53,9 @@ function createProjectsSection() {
 
   container.innerHTML = projects
     .map(
-      (project, i) => `
+      (project, i) => {
+        const title = tr(project.title);
+        return `
     <article class="card-surface overflow-hidden reveal group" data-delay="${(i % 2) * 100}">
       
       <div class="aspect-video overflow-hidden bg-surface-2 relative">
@@ -61,7 +67,7 @@ function createProjectsSection() {
         > 
           <img
             src="${project.image}"
-            alt="${project.title}"
+            alt="${title}"
             loading="lazy"
             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
@@ -71,7 +77,7 @@ function createProjectsSection() {
         <!-- Título sobre la imagen -->
         <div class="absolute bottom-4 left-4">
           <span class="text-white font-manrope text-lg font-medium drop-shadow-lg">
-            ${project.title}
+            ${title}
           </span> 
         </div>
         </a>   
@@ -82,25 +88,25 @@ function createProjectsSection() {
           <div>
             <span class="text-xs text-gray-500">${project.year}</span>
             <h3 class="font-manrope text-xl font-medium text-white mt-1">
-              ${project.title}
+              ${title}
             </h3>
           </div>
 
           <div class="flex flex-col items-end gap-2 shrink-0">
-            <span class="type-badge">${projectTypes[project.type] || 'Aplicación web'}</span>
+            <span class="type-badge">${tr(projectTypes[project.type] || projectTypes.web)}</span>
             <span class="status-badge ${project.status}">
-              ${statusLabels[project.status]}
+              ${tr(statusLabels[project.status])}
             </span>
           </div>
         </div>
 
         <p class="text-gray-400 text-sm leading-relaxed mb-4">
-          ${project.description}
+          ${tr(project.description)}
         </p>
 
         <div class="flex flex-wrap gap-2 mb-5">
           ${project.technologies
-            .map((t) => `<span class="tag">${t}</span>`)
+            .map((tech) => `<span class="tag">${tr(tech)}</span>`)
             .join('')}
         </div>
 
@@ -110,7 +116,7 @@ function createProjectsSection() {
             target="_blank"
             rel="noopener noreferrer"
             class="text-gray-400 hover:text-white transition-colors duration-300"
-            aria-label="Ver ${project.title} en GitHub"
+            aria-label="${t('projects.viewOnGithub', { title })}"
           >
             GitHub
           </a>
@@ -119,7 +125,7 @@ function createProjectsSection() {
               !project.demo
                 ? `
                 <span class="text-gray-600">
-                  Demo próximamente
+                  ${t('projects.demoSoon')}
                 </span>
                 `
                 : ''
@@ -128,7 +134,8 @@ function createProjectsSection() {
       </div>
 
     </article>
-  `
+  `;
+      }
     )
     .join('');
 }
@@ -145,12 +152,12 @@ function createTimeline(items, containerId) {
         <div class="timeline-item timeline-reveal reveal">
           <div class="timeline-dot"></div>
           <div>
-            <h3 class="font-manrope text-lg font-medium text-white">${item.title}</h3>
-            <p class="text-sm text-gray-500 mt-1">${item.company} · ${item.period}</p>
-            <p class="text-gray-400 text-sm leading-relaxed mt-3">${item.description}</p>
+            <h3 class="font-manrope text-lg font-medium text-white">${tr(item.title)}</h3>
+            <p class="text-sm text-gray-500 mt-1">${tr(item.company)} · ${tr(item.period)}</p>
+            <p class="text-gray-400 text-sm leading-relaxed mt-3">${tr(item.description)}</p>
             ${
               item.bullets
-                ? `<ul class="mt-3 space-y-2">${item.bullets.map((b) => `<li class="text-sm text-gray-500 flex items-start gap-2"><span class="text-white/30 mt-1.5 shrink-0">—</span>${b}</li>`).join('')}</ul>`
+                ? `<ul class="mt-3 space-y-2">${item.bullets.map((b) => `<li class="text-sm text-gray-500 flex items-start gap-2"><span class="text-white/30 mt-1.5 shrink-0">—</span>${tr(b)}</li>`).join('')}</ul>`
                 : ''
             }
           </div>
@@ -174,7 +181,7 @@ function createCertificationsSection() {
         <img src="${getTechIconUrl(cert.icon)}" alt="" class="w-5 h-5 invert opacity-60" width="20" height="20" loading="lazy" aria-hidden="true" />
       </div>
       <div class="min-w-0">
-        <h3 class="font-manrope text-sm font-medium text-white truncate">${cert.name}</h3>
+        <h3 class="font-manrope text-sm font-medium text-white truncate">${tr(cert.name)}</h3>
         <p class="text-xs text-gray-500 mt-0.5">${cert.issuer} · ${cert.year}</p>
       </div>
     </div>
@@ -201,8 +208,8 @@ function createAboutValues() {
       <svg class="w-5 h-5 text-gray-500 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
         ${icons[value.icon]}
       </svg>
-      <h3 class="font-manrope text-sm font-medium text-white mb-1">${value.title}</h3>
-      <p class="text-xs text-gray-500 leading-relaxed">${value.description}</p>
+      <h3 class="font-manrope text-sm font-medium text-white mb-1">${tr(value.title)}</h3>
+      <p class="text-xs text-gray-500 leading-relaxed">${tr(value.description)}</p>
     </div>
   `
     )
