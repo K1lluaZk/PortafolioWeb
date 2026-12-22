@@ -303,7 +303,7 @@ export const experience = [
       es: 'Ministerio de Industria, Comercio y Mipymes (MICM)',
       en: 'Ministry of Industry, Commerce and MSMEs (MICM)',
     },
-    period: { es: '2026 — Actualidad', en: '2026 — Present' },
+    period: { es: 'Octubre 2026 — Diciembre 2026', en: 'October 2026 — December 2026' },
     description: {
       es: 'Desarrollador de software con enfoque en automatización de procesos e integración de sistemas.',
       en: 'Software developer focused on process automation and systems integration.',
@@ -639,27 +639,31 @@ export const education = [
 
 export const certifications = [
   {
-    name: { es: 'Curso de Cloud Computing', en: 'Cloud Computing Course' },
+    name: { es: 'Certificación Desarrollador Full Stack ', en: 'Full Stack Developer Certification' },
+    issuer: 'Certiplus',
+    year: '2026',
+    icon: 'certiplus',
+  },
+  {
+    name: { es: 'Certificación en Cloud Computing', en: 'Cloud Computing Certification' },
     issuer: 'Google',
     year: '2026',
     icon: 'google',
   },
   {
-    name: { es: 'Curso De Scrum Basico', en: 'Scrum Basics Course' },
+    name: { es: 'Certificación en Scrum Basico', en: 'Scrum Basics Certification' },
     issuer: 'Scrum Inc',
     year: '2026',
     icon: 'scrumalliance',
   },
   {
-    name: { es: 'Curso De Docker', en: 'Docker Course' },
+    name: { es: 'Certificación en Docker', en: 'Docker Certification' },
     issuer: 'Edutin Academy',
     year: '2026',
     icon: 'docker',
   },
   {
-    name: {
-      es: 'Habilidades de Liderazgo de Equipos',
-      en: 'Team Leadership Skills',
+    name: { es: 'Habilidades de Liderazgo de Equipos', en: 'Team Leadership Skills',
     },
     issuer: 'Indotel',
     year: '2025',
@@ -678,9 +682,7 @@ export const certifications = [
     icon: 'cisco',
   },
   {
-    name: {
-      es: 'IT Essentials, Hardware y Software de Computadoras',
-      en: 'IT Essentials, Computer Hardware and Software',
+    name: { es: 'IT Essentials, Hardware y Software de Computadoras', en: 'IT Essentials, Computer Hardware and Software',
     },
     issuer: 'Cisco Networking Academy',
     year: '2024',
@@ -688,8 +690,6 @@ export const certifications = [
   },
 ];
 
-// Section anchors used by the navigation to highlight the active link.
-// Labels are translated in data/translations.js (nav.*).
 export const navLinks = [
   { href: '#hero', labelKey: 'nav.home' },
   { href: '#about', labelKey: 'nav.about' },
